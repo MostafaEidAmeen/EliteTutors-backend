@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة EliteTutors - عرض تفاعلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .rtl { direction: rtl; }
+        .ltr { direction: ltr; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-blue-600 text-white shadow-lg">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-3xl font-bold">منصة EliteTutors</h1>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <button onclick="switchLanguage()" class="bg-blue-500 hover:bg-blue-700 px-4 py-2 rounded">
+                            English / العربية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <!-- Welcome Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">مرحباً بك في منصة EliteTutors</h2>
+                <p class="text-gray-600 mb-4">
+                    منصة تعليمية متكاملة تربط بين المدرسين المؤهلين والطلاب في دول الخليج العربي.
+                    تم تطوير جميع الأنظمة المطلوبة وهي جاهزة للاستخدام.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-green-100 p-4 rounded-lg text-center">
+                        <div class="text-2xl font-bold text-green-600">✅</div>
+                        <div class="text-sm text-green-800">نظام المصادقة</div>
+                    </div>
+                    <div class="bg-blue-100 p-4 rounded-lg text-center">
+                        <div class="text-2xl font-bold text-blue-600">✅</div>
+                        <div class="text-sm text-blue-800">حجز المواعيد</div>
+                    </div>
+                    <div class="bg-purple-100 p-4 rounded-lg text-center">
+                        <div class="text-2xl font-bold text-purple-600">✅</div>
+                        <div class="text-sm text-purple-800">نظام المراسلة</div>
+                    </div>
+                    <div class="bg-orange-100 p-4 rounded-lg text-center">
+                        <div class="text-2xl font-bold text-orange-600">✅</div>
+                        <div class="text-sm text-orange-800">إدارة الواجهة</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Testing Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">اختبار الأنظمة</h3>
+                
+                <!-- Teachers Section -->
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">المدرسين</h4>
+                    <button onclick="loadTeachers()" class="bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded mb-2">
+                        عرض المدرسين
+                    </button>
+                    <div id="teachersResult" class="bg-gray-100 p-4 rounded-lg hidden"></div>
+                </div>
+
+                <!-- Registration Section -->
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">تسجيل مدرس جديد</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" id="teacherName" placeholder="الاسم الكامل" class="border rounded px-3 py-2">
+                        <input type="email" id="teacherEmail" placeholder="البريد الإلكتروني" class="border rounded px-3 py-2">
+                        <input type="password" id="teacherPassword" placeholder="كلمة المرور" class="border rounded px-3 py-2">
+                        <input type="text" id="teacherPhone" placeholder="رقم الهاتف" class="border rounded px-3 py-2">
+                        <input type="text" id="teacherCountry" placeholder="البلد" class="border rounded px-3 py-2">
+                        <input type="number" id="teacherRate" placeholder="السعر بالساعة" class="border rounded px-3 py-2">
+                    </div>
+                    <button onclick="registerTeacher()" class="bg-green-500 hover:bg-green-700 text-white px-4 py-2 rounded">
+                        تسجيل مدرس
+                    </button>
+                    <div id="registerResult" class="bg-gray-100 p-4 rounded-lg hidden mt-2"></div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-gray-700 mb-2">إعدادات الموقع</h4>
+                    <button onclick="loadSettings()" class="bg-purple-500 hover:bg-purple-700 text-white px-4 py-2 rounded mb-2">
+                        عرض الإعدادات
+                    </button>
+                    <div id="settingsResult" class="bg-gray-100 p-4 rounded-lg hidden"></div>
+                </div>
+            </div>
+
+            <!-- API Documentation -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">المسارات المتاحة (APIs)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border rounded-lg p-4">
+                        <h5 class="font-semibold text-green-600 mb-2">المصادقة</h5>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>POST /api/register/student</li>
+                            <li>POST /api/register/teacher</li>
+                            <li>POST /api/login</li>
+                            <li>GET /api/profile</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded-lg p-4">
+                        <h5 class="font-semibold text-blue-600 mb-2">المدرسين</h5>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>GET /api/teachers</li>
+                            <li>GET /api/teachers/search</li>
+                            <li>GET /api/teachers/{id}</li>
+                            <li>PUT /api/teachers/{id}/availability</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded-lg p-4">
+                        <h5 class="font-semibold text-purple-600 mb-2">المواعيد</h5>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>POST /api/appointments</li>
+                            <li>GET /api/appointments</li>
+                            <li>PUT /api/appointments/{id}</li>
+                            <li>POST /api/appointments/{id}/cancel</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded-lg p-4">
+                        <h5 class="font-semibold text-orange-600 mb-2">المراسلة</h5>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>POST /api/messages</li>
+                            <li>GET /api/messages</li>
+                            <li>GET /api/conversations</li>
+                            <li>POST /api/messages/{id}/read</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8 mt-12">
+            <div class="container mx-auto px-4 text-center">
+                <p>&copy; 2025 منصة EliteTutors - جميع الحقوق محفوظة</p>
+                <p class="text-sm text-gray-400 mt-2">تم تطوير جميع الأنظمة بنجاح وهي جاهزة للاستخدام</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+
+        async function loadTeachers() {
+            try {
+                const response = await fetch(`${API_BASE}/api/teachers`);
+                const data = await response.json();
+                document.getElementById('teachersResult').innerHTML = `
+                    <h5 class="font-semibold mb-2">نتائج المدرسين:</h5>
+                    <pre class="text-sm overflow-auto">${JSON.stringify(data, null, 2)}</pre>
+                `;
+                document.getElementById('teachersResult').classList.remove('hidden');
+            } catch (error) {
+                document.getElementById('teachersResult').innerHTML = `<p class="text-red-600">خطأ: ${error.message}</p>`;
+                document.getElementById('teachersResult').classList.remove('hidden');
+            }
+        }
+
+        async function registerTeacher() {
+            const teacherData = {
+                full_name: document.getElementById('teacherName').value,
+                email: document.getElementById('teacherEmail').value,
+                password: document.getElementById('teacherPassword').value,
+                phone: document.getElementById('teacherPhone').value,
+                country: document.getElementById('teacherCountry').value,
+                subjects: ["رياضيات"],
+                education_levels: ["ثانوي"],
+                hourly_rate: parseFloat(document.getElementById('teacherRate').value) || 50,
+                bio: "مدرس متميز"
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/register/teacher`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(teacherData)
+                });
+                const data = await response.json();
+                document.getElementById('registerResult').innerHTML = `
+                    <h5 class="font-semibold mb-2">نتيجة التسجيل:</h5>
+                    <pre class="text-sm overflow-auto">${JSON.stringify(data, null, 2)}</pre>
+                `;
+                document.getElementById('registerResult').classList.remove('hidden');
+            } catch (error) {
+                document.getElementById('registerResult').innerHTML = `<p class="text-red-600">خطأ: ${error.message}</p>`;
+                document.getElementById('registerResult').classList.remove('hidden');
+            }
+        }
+
+        async function loadSettings() {
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/settings`);
+                const data = await response.json();
+                document.getElementById('settingsResult').innerHTML = `
+                    <h5 class="font-semibold mb-2">إعدادات الموقع:</h5>
+                    <pre class="text-sm overflow-auto">${JSON.stringify(data, null, 2)}</pre>
+                `;
+                document.getElementById('settingsResult').classList.remove('hidden');
+            } catch (error) {
+                document.getElementById('settingsResult').innerHTML = `<p class="text-red-600">خطأ: ${error.message}</p>`;
+                document.getElementById('settingsResult').classList.remove('hidden');
+            }
+        }
+
+        function switchLanguage() {
+            const html = document.documentElement;
+            if (html.getAttribute('dir') === 'rtl') {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', 'en');
+            } else {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+            }
+        }
+    </script>
+</body>
+</html>
+
